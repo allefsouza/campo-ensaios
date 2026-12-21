@@ -1,0 +1,991 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102d41">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Campo">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*:8788; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<title>Campo Ensaios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#132e41;font:16px system-ui}header{background:#102d41;color:white;padding:20px 18px 28px;border-bottom:4px solid #ffb342}main,header>div,footer>div{max-width:680px;margin:auto}main{padding:16px 14px 115px}nav,.row,footer>div{display:flex;align-items:center;gap:10px}nav{justify-content:space-between}nav img{height:52px;max-width:160px;object-fit:contain;background:white;border-radius:8px}h1{overflow-wrap:anywhere;font-size:26px;margin:20px 0 0;letter-spacing:-.8px}small,p{font-size:14px;color:#516878}header small{color:#bcd2de}button,.btn,input,textarea,select{font:inherit;border-radius:11px;padding:12px;border:1px solid #c7d5dd;background:white;color:inherit;min-width:0}button,.btn{cursor:pointer;font-weight:650;font-size:15px;text-align:center;display:block}nav button,nav .btn{background:#23465b;border:0;color:white}input[readonly]{background:#e3f4ee;color:#00554d;font-weight:700}input,textarea,select{display:block;width:100%;margin-top:6px;color:#142f41;font-size:16px}textarea{min-height:90px}label{font-size:14px;color:#395567;display:block}article,details,.tile{background:white;border:1px solid #dae3e8;border-radius:16px;padding:16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:16px}h3{font-size:16px;margin:0 0 10px}section{border-top:1px solid #e0e8ec;padding:14px 0}section:first-of-type{border:none;padding-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide,.grid label:only-child{grid-column:1/-1}.tile{width:100%;text-align:left;padding:8px 14px;font-size:17px}.tile img,.icon{width:68px;height:64px;object-fit:contain;flex:none}.tile small{display:block;font-weight:400;margin-top:3px}.tile b{margin-left:auto;color:#00776c;font-size:22px}.main{background:#007568;color:white;border-color:#007568;flex:1}.gold{background:#ffbd4b;color:#142f41;border:0;flex:1}footer{position:fixed;bottom:0;width:100%;background:white;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #102d4114}footer small{display:block;text-align:center;margin-bottom:5px}.photo{width:100%;max-height:300px;object-fit:contain;border-radius:10px}.file{padding:12px 0;overflow-wrap:anywhere}.file button{margin-left:auto}output{display:block;color:#00685e;font-weight:600;margin-top:10px}button:active,.btn:active{opacity:.7}#pair{border:0;border-radius:18px;width:92%;max-width:440px;max-height:92vh;max-height:92dvh;padding:18px;color:#132e41}
+#pair::backdrop{background:#061d2a99}
+#pair p{font-size:15px;line-height:1.4;margin:12px 0}
+#pair #privacy{font-size:13px}
+#pair summary{font-size:14px;font-weight:600;cursor:pointer}
+#pair #scanQR,#pair #start,#stopQR,#backup{width:100%;min-height:48px}
+#pair #scanQR{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffbd4b;color:#132e41;border:none;margin:14px 0}
+#photoQR{margin-bottom:12px}
+#backup{margin-top:8px}
+#progress{font-size:14px;line-height:1.4}
+#progress:empty{display:none}
+#reader{text-align:center}
+#reader h3{margin:0 0 14px}
+.viewfinder{position:relative;overflow:hidden;background:#09151e;width:min(100%,48vh);aspect-ratio:1;margin:auto;border-radius:16px}
+.viewfinder video{display:block;width:100%;height:100%;object-fit:cover}
+.viewfinder:after{content:"";position:absolute;inset:10%;border:2px solid #ffbd4b;border-radius:12px;box-shadow:0 0 0 100vmax #061d2a66;pointer-events:none}
+#cameraHint{min-height:42px}
+[hidden]{display:none!important}#brand{font-size:13px;letter-spacing:2px;color:#ffc155}.icon{display:grid;place-content:center;font-size:36px;color:#bf6500}button:disabled{opacity:.6}
+body{background:#f2f5f7}header{padding:18px 16px 24px}
+header small{display:block;margin-top:4px}
+nav .btn,nav button{font-size:14px;padding:11px 14px}
+.start{background:#ffbb47;color:#132e41;width:100%;border:0;justify-content:center;min-height:60px;font-size:18px;border-radius:15px;box-shadow:0 3px 6px #132e410d}
+svg{width:21px;height:21px;flex:none;vertical-align:middle}
+.strip,.sectionHead,.meta,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.strip{margin:8px 0 20px;padding:4px 0 12px;border-bottom:1px solid #dbe3e8}
+.strip button,.link{border:none;background:transparent;color:#006c63;padding:11px 3px;font-size:14px}
+.strip button:disabled{color:#607884;opacity:1}
+.sectionHead h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.sectionHead button{font-size:14px;padding:10px 12px}
+.find{position:relative;display:block;margin:12px 0 14px}
+.find svg{position:absolute;top:14px;left:13px;color:#607688}
+.find input{padding-left:43px;height:49px}
+.entry{padding:14px;overflow-wrap:anywhere}
+.entry h3{font-size:17px;margin:5px 0}
+.entry .info{min-width:0;flex:1}
+.entry img,.entry .icon{width:54px;height:54px;object-fit:contain}
+.entry .meta{flex-wrap:wrap;margin:0 0 12px}
+.entry small{font-size:13px;line-height:1.45}
+.pill{background:#fff1d6;color:#805214;border-radius:24px;padding:4px 9px;font-size:12px;font-weight:700}
+.pill.sent{background:#ddf5ee;color:#046554}
+.actions{margin-top:12px;border-top:1px solid #e7eef2;padding-top:10px;flex-wrap:wrap}
+.actions button{font-size:14px;min-height:44px}
+.open{color:#006c63;background:#e6f5f1;border:0;flex:1}
+.warn{color:#9b3435;border:0;background:transparent}
+.blank{text-align:center;padding:32px 18px;border:1px dashed #b8c9d2;border-radius:16px}
+.blank svg{width:32px;height:32px;color:#427281;margin-bottom:10px}
+.blank p{margin:5px 0;line-height:1.5}
+#geo{border-left:4px solid #008478}
+#geo p{margin:7px 0 12px;line-height:1.45}
+#geo .row{flex-wrap:wrap}
+#geo button{font-size:14px}
+#geo .main{flex:auto}
+#geo h3{margin:0}
+#geo svg{color:#007568}
+#feedback:empty{display:none}
+#feedback{margin:10px 0;color:#006c63}
+@media(max-width:370px){.sectionHead h2{font-size:17px}.sectionHead button{padding:10px 7px}nav img{max-width:120px}.entry{padding:12px}.strip{flex-wrap:wrap}}
+
+#auditStatus,.audit,.alertBadge{background:#fff4dc;color:#824a07;border-radius:12px;padding:12px;font-size:14px}
+#auditStatus{margin-top:8px;border:1px solid #e9bd70}
+#auditStatus small{display:block}
+#auditStatus button{padding:8px;margin-left:4px;display:inline}
+.audit{margin:6px 0 14px}
+.audit.ignored{background:#f1f5f7}
+.audit ul{padding-left:19px;line-height:1.45}
+.audit button{font-size:14px;color:inherit;margin-top:8px}
+.alertBadge,.tile .alertBadge{display:table;padding:5px 9px;font-weight:600;margin:6px 0;color:#824a07;font-size:13px}
+details.incomplete summary::after{content:' • Incompleto';color:#9a5400;font-size:13px}
+@media print{header,footer,.btn,button,input[type=file],#files,main{display:none!important}#paper{display:block!important;white-space:pre-wrap}#paper img{max-width:75%;max-height:400px;display:block}body{background:white}}
+#tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#nav{flex:1;gap:10px;flex-wrap:wrap}
+#theme{border:1px solid #49667a;background:#23465b;color:white;font-weight:600;font-size:14px;padding:10px 6px;min-height:42px;margin:0;width:auto;max-width:124px}
+#brand{white-space:nowrap}
+@media(max-width:430px){#nav img{max-width:100px;max-height:44px}#nav{gap:7px}#nav .btn,#nav button{padding:10px;font-size:13px}#theme{max-width:109px}}
+@media screen{
+html.dark{color-scheme:dark;background:#09151e}
+.dark body{background:#09151e;color:#e6f1f7}
+.dark header{background:#102839}
+.dark article,.dark .tile,.dark details,.dark footer,.dark dialog{background:#142938;color:#e6f1f7!important;border-color:#334c5c}
+.dark dialog::backdrop{background:#000a}
+.dark input,.dark select,.dark textarea,.dark button,.dark .btn{color:#e7f2f7;background:#102231;border-color:#486171}
+.dark input::placeholder,.dark textarea::placeholder{color:#96adba}
+.dark input[readonly]{color:#a4f5db;background:#163d3b}
+.dark label,.dark p,.dark small,.dark .entry small,.dark .find svg{color:#b6cad5}
+.dark .tile img,.dark img.photo{background:#e8f0f4;border-radius:8px}
+.dark .main{background:#0b776c;color:white;border-color:#299a8c}
+.dark .start,.dark .gold{background:#ffbd4b;color:#142f41}
+.dark nav .btn,.dark nav button{background:#23465b;color:white}
+.dark .strip,.dark section,.dark .actions{border-color:#334958}
+.dark .link,.dark .strip button,.dark output,.dark .tile b,.dark .blank svg,.dark #feedback,.dark #geo svg{color:#7ce1ca}
+.dark .link,.dark .strip button,.dark .warn{background:transparent}
+.dark .strip button:disabled{color:#93abb9}
+.dark .open,.dark .pill.sent{background:#154840;color:#a0f3de}
+.dark .pill,.dark #auditStatus,.dark .audit,.dark .alertBadge,.dark .tile .alertBadge,.dark .entry .alertBadge{color:#ffe0a0!important;background:#49341b;border-color:#826234}
+.dark .audit.ignored{background:#233c4b}
+.dark .audit button,.dark .warn{color:#ffb5ae}
+.dark .audit button{color:#f7e8c4}
+.dark details.incomplete summary::after,.dark .icon{color:#ffc568}
+.dark #geo{border-left-color:#47cbb6}
+.dark .blank{border-color:#486171}
+.dark #auditStatus small{color:#f3d6aa}
+}
+@media print{html,body,#paper{color-scheme:light;color:#142f41!important;background:white!important}}
+
+.credit{font-size:12px;text-align:center;line-height:1.6;color:#516878;padding:0 10px calc(122px + env(safe-area-inset-bottom))}
+.credit b{color:#245267}
+html.dark .credit,html.dark .credit b{color:#b8cdd9}
+main{padding-bottom:28px}
+@media print{.credit{display:none}}
+#pair{border:0;border-radius:18px;width:92%;max-width:440px;max-height:92vh;max-height:92dvh;padding:18px;color:#132e41}
+#pair::backdrop{background:#061d2a99}
+#pair p{font-size:15px;line-height:1.4;margin:12px 0}
+#pair #privacy{font-size:13px}
+#pair summary{font-size:14px;font-weight:600;cursor:pointer}
+#pair #scanQR,#pair #start,#stopQR,#backup{width:100%;min-height:48px}
+#pair #scanQR{display:flex;align-items:center;justify-content:center;gap:10px;background:#ffbd4b;color:#132e41;border:none;margin:14px 0}
+#photoQR{margin-bottom:12px}
+#backup{margin-top:8px}
+#progress{font-size:14px;line-height:1.4}
+#progress:empty{display:none}
+#reader{text-align:center}
+#reader h3{margin:0 0 14px}
+.viewfinder{position:relative;overflow:hidden;background:#09151e;width:min(100%,48vh);aspect-ratio:1;margin:auto;border-radius:16px}
+.viewfinder video{display:block;width:100%;height:100%;object-fit:cover}
+.viewfinder:after{content:"";position:absolute;inset:10%;border:2px solid #ffbd4b;border-radius:12px;box-shadow:0 0 0 100vmax #061d2a66;pointer-events:none}
+#cameraHint{min-height:42px}
+[hidden]{display:none!important}
+</style>
+<header><div><div id="tools"><nav id="nav"></nav><select id="theme" aria-label="Tema" title="Tema"><option value="auto">◐ Sistema</option><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option></select></div><h1 id="title"></h1><small id="sub"></small><small id="offline" hidden style="padding-top:7px;color:#97ecdb"></small></div></header><main id="page"></main><div class="credit">Desenvolvido por <b>AllDev.INC</b><br>© 2026 AllDev.INC. Todos os direitos reservados.</div><footer hidden id="bar"></footer><div hidden id="paper"></div>
+<script>
+const $=id=>document.getElementById(id), types=['Transformador','Chave seccionadora','TC','TP','Relé','Condutores','Para-raios','Disjuntor'], descriptions=['Potência · Isolamento, enrolamentos e TTR','Isolamento, contato e inspeção','Transformador de corrente','Transformador de potencial','Proteção, curvas e disparo','Ficha livre · modelo provisório','Inspeção e medições por fase','Contato e verificação funcional'], pics=[];
+
+const systemTheme=window.matchMedia?.('(prefers-color-scheme: dark)')
+function applyTheme(){
+ const mode=$('theme').value
+ document.documentElement.classList.toggle('dark',mode==='dark'||(mode==='auto'&&!!systemTheme?.matches))
+}
+try{
+ const saved=localStorage.getItem('campo.theme')
+ if(['light','dark','auto'].includes(saved))$('theme').value=saved
+}catch{}
+$('theme').onchange=()=>{
+ applyTheme()
+ try{localStorage.setItem('campo.theme',$('theme').value)}catch{}
+}
+systemTheme?.addEventListener?.('change',applyTheme)
+applyTheme()
+
+
+const split=s=>s.split('|'), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'), norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+let db,timer,dirty=false,rec,logo,urls=[],busy=false,serial=0
+const openDB=indexedDB.open('campo-ensaios-web-v1',1)
+openDB.onupgradeneeded=()=>openDB.result.createObjectStore('fichas')
+openDB.onsuccess=async()=>{db=openDB.result;logo=await get('logo');home()}
+openDB.onerror=()=>$('title').textContent='Ative o armazenamento do navegador'
+function get(key){return new Promise((yes,no)=>{let q=db.transaction('fichas').objectStore('fichas')[key?'get':'getAll'](key||undefined);q.onsuccess=()=>yes(q.result);q.onerror=no})}
+function put(key,data){return new Promise((yes,no)=>{let t=db.transaction('fichas','readwrite');t.oncomplete=yes;t.onabort=no;t.objectStore('fichas').put(data,key)})}
+const brand=()=>logo?'<img src="'+logo+'">':'<strong id="brand">ϟ CAMPO</strong>'
+
+let job=null,trash=false,locationRun=0,locationTimer,copying=false
+const companyFields={company:'Empresa / contratante',unit:'Unidade / subestação',address:'Endereço e número',city:'Cidade / UF',contact:'Contato no local',phone:'Telefone',order:'Ordem de serviço',date:'Data do ensaio',notes:'Complemento / referência'}
+const paths={plus:'M12 4v16M4 12h16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0ZM15 10a3 3 0 11-6 0a3 3 0 016 0',search:'M17 10a7 7 0 11-14 0 7 7 0 0114 0ZM15 15l6 6',list:'M8 5H4v17h16V5h-4M8 3h8v4H8zM8 12h8m-8 5h6',send:'M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'}
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`
+const today=()=>{let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const picture=i=>pics[i]?`<img alt="" src="${pics[i]}">`:`<span class="icon" style="font-size:18px;font-weight:700">${["TR","CS","TC","TP","RE","CD","PR","DJ"][i]}</span>`
+const finder=placeholder=>`<label class="find">${icon('search')}<input type="search" aria-label="${placeholder}" placeholder="${placeholder}" oninput="search(this.value)"></label>`
+const stamp=t=>new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})
+const jobTitle=j=>j.client.company||j.client.unit||j.sheets.map(s=>s.v[1]||types[s.i]).join(' · ')||'Ensaio sem nome'
+const fileCount=j=>j.sheets.reduce((n,s)=>n+s.files.length,0)
+const active=r=>r.id&&!r.deletedAt
+function asJob(r){
+ if(r.sheets)return r
+ return {id:r.id,rev:r.rev,time:r.time,sent:r.sent,deletedAt:r.deletedAt,client:{unit:r.v[0],date:r.v[2],order:r.v[3]},sheets:[r]}
+}
+function releasePhotos(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('paper').replaceChildren()}
+function screen(title,sub,nav){
+ releasePhotos()
+ $('nav').innerHTML=nav;$('title').textContent=title;$('sub').textContent=sub;$('bar').hidden=true
+ scrollTo(0,0)
+}
+const homeLink='<button onclick="home()">‹ Início</button>'
+async function home(bin=false,message=''){
+ if(busy||copying)return
+ clearTimeout(timer);stopLocation();dirty=false;rec=null;job=null;trash=bin
+ screen(bin?'Lixeira':'Ensaios e manutenção',bin?'Os ensaios aqui ficam fora do envio ao PC.':'Subestações • Registro de campo • v0.5.0',bin?homeLink+brand():brand()+'<label class="btn">Logo PNG<input hidden type=file accept="image/png" onchange="setLogo(this)"></label>')
+ $('page').innerHTML='<p>Carregando ensaios…</p>'
+ let all
+ try{all=(await get()).filter(r=>r.id).map(asJob)}catch{$('page').innerHTML='<p>Falha ao ler ensaios.</p><button onclick="home()">Tentar novamente</button>';return}
+ if(job||bin!==trash)return
+ const items=all.filter(r=>!!r.deletedAt===bin).sort((a,b)=>bin?b.deletedAt-a.deletedAt:b.time-a.time)
+ const pending=items.filter(j=>!j.sent).length
+ $('page').innerHTML=(bin?`<p>Restaure os registros quando quiser. A exclusão definitiva afeta somente este dispositivo.</p>`:
+ `${welcome()}<button class="row start" onclick="newJob()">${icon('plus')} Iniciar novo ensaio</button>
+ <div class="strip"><small>${pending} ${pending===1?'pendente':'pendentes'}</small><button onclick="connectPC()" ${pending?'':'disabled'}>${icon('send')} Enviar pendentes</button></div>
+ <div class="sectionHead"><h2>Ensaios realizados</h2><button onclick="home(true)">${icon('trash')} Lixeira (${all.length-items.length})</button></div>`)+
+ `<div id="feedback" role="status">${esc(message)}</div>`+
+ (items.length?finder('Buscar empresa, TAG, cidade ou equipamento')+`<div id="list">${items.map(entry).join('')}</div><p id="empty" hidden>Nenhum resultado para essa busca.</p>`:
+ `<div class="blank" style="margin-top:18px">${icon(bin?'trash':'list')}<h3>${bin?'Lixeira vazia':'Nenhum ensaio salvo'}</h3><p>${bin?'Os ensaios apagados aparecerão aqui.':'Inicie um ensaio para registrar o serviço e adicionar equipamentos.'}</p></div>`)
+}
+function entry(j){
+ const first=j.sheets[0],n=j.sheets.length
+ const summary=j.sheets.map(s=>[types[s.i],s.v[1]].filter(Boolean).join(' · ')).join(', ')
+ const info=[j.client.unit,j.client.city,j.client.order].filter(Boolean).join(' · ')
+ const dt=j.client.date?.split('-').reverse().join('/')||new Date(j.time).toLocaleDateString('pt-BR')
+ return `<article class="entry" data-extra="${esc(Object.values(j.client).join(' '))}">
+ <div class="meta"><small>${trash?'Excluído em '+stamp(j.deletedAt):'Ensaio · '+esc(dt)}</small><span class="pill ${j.sent?'sent':''}">${j.sent?'Enviado':'Pendente'}</span></div>
+ <div class="row">${first?picture(first.i):''}<div class="info"><h3>${esc(jobTitle(j))}</h3>
+ ${info?`<small>${esc(info)}</small><br>`:''}<small>${esc(summary||'Sem equipamentos')}</small></div></div>
+ <p>${n} ${n===1?'ficha':'fichas'} · ${fileCount(j)} anexo(s)${j.geo?' · GPS registrado':''}</p>
+ ${trash?'':warningBadge(j.sheets)}<div class="actions">${trash?`<button class="open" onclick="moveJob(${j.id},'restore')">Restaurar</button><button class="warn" onclick="moveJob(${j.id},'purge')">Excluir de vez</button>`:
+ `<button class="open" onclick="resume(${j.id})">Abrir ensaio ›</button><button class="warn" onclick="moveJob(${j.id},'trash')">${icon('trash')} Apagar</button>`}</div></article>`
+}
+async function moveJob(id,action){
+ if(busy||job)return
+ busy=true
+ let feedback=''
+ try{
+  const r=await get(id)
+  if(!r||!!r.deletedAt!==(action!=='trash'))return
+  const title=jobTitle(asJob(r))
+  if(action==='purge'){
+   if(!confirm(`Excluir definitivamente “${title}”, suas fichas e fotos deste dispositivo? Não será possível recuperar pela lixeira.`))return
+   await new Promise((ok,fail)=>{let t=db.transaction('fichas','readwrite');t.oncomplete=ok;t.onabort=fail;t.objectStore('fichas').delete(id)})
+   feedback='Ensaio excluído definitivamente.'
+  }else{
+   if(action==='trash'&&!confirm(`Mover “${title}” e seus anexos para a lixeira?`))return
+   if(action==='trash')r.deletedAt=Date.now();else delete r.deletedAt
+   await put(id,r);feedback=action==='trash'?'Ensaio movido para a lixeira.':'Ensaio restaurado no histórico.'
+  }
+ }catch{feedback='Não foi possível alterar o ensaio. Tente novamente.'}
+ finally{busy=false}
+ await home(action==='purge',feedback)
+}
+function search(v){
+ let found=0
+ document.querySelectorAll('#list .entry,#equipment .tile').forEach(t=>{t.hidden=!norm(t.textContent+' '+(t.dataset.extra||'')).includes(norm(v.trim()));if(!t.hidden)found++})
+ if($('empty'))$('empty').hidden=!!found
+}
+function newJob(){
+ if(busy)return
+ job={id:Date.now(),client:{date:today()},sheets:[]}
+ jobScreen()
+}
+async function resume(id){
+ if(busy)return
+ let r=await get(id);if(!r||!active(r))return
+ job=asJob(r)
+ for(const s of job.sheets)s.files=s.files.map((f,i)=>f.name?f:new File([f],s.names[i],{type:f.type}))
+ jobScreen()
+}
+function jobScreen(){
+ rec=null;dirty=false
+ screen(job.time?jobTitle(job):'Novo ensaio','Preencha os dados uma vez para todas as fichas.','<button onclick="leaveJob()">‹ Início</button>'+brand())
+ const c=job.client
+ $('page').innerHTML=`<article id="geo"><h3>${icon('pin')} Localização do serviço</h3>
+ <p id="position" aria-live="polite"></p><div class="row"><button id="locate" class="main" onclick="locate()">Usar localização atual</button><button id="clearGeo" onclick="clearGeo()">Remover</button></div></article>
+ <details id="clientPanel" ${job.time?'':'open'}><summary>Empresa e endereço manual</summary>
+ <p>Você pode preencher estes dados sem internet, com ou sem GPS.</p>
+ <div class="grid" id="client">${Object.entries(companyFields).map(([k,label])=>`<label class="${['company','unit','address','notes'].includes(k)?'wide':''}">${label}<input id="c_${k}" name="${k}" type="${k==='date'?'date':k==='phone'?'tel':'text'}" value="${esc(c[k])}"></label>`).join('')}</div>
+ <button class="link" onclick="document.getElementById('clientPanel').open=false;document.getElementById('addHeading').scrollIntoView()">Ver equipamentos ↓</button></details>
+ ${job.sheets.length?`<h3 style="margin-top:20px">Fichas deste ensaio</h3>${job.sheets.map((s,i)=>`<button class="tile row" onclick="openSheet(${i})">${picture(s.i)}<span>${types[s.i]}<small>${esc(s.v[1]||'Sem TAG')} · ${s.files.length} anexo(s)</small>${warningBadge([s])}</span><b>›</b></button>`).join('')}`:''}
+ <h3 id="addHeading" style="margin-top:20px">Adicionar equipamento</h3>${finder('Pesquisar equipamento ou ensaio')}
+ <div id="equipment">${types.map((t,i)=>`<button class="tile row" onclick="addSheet(${i})">${picture(i)}<span>${t}<small>${descriptions[i]}</small></span><b>＋</b></button>`).join('')}</div><p hidden id="empty">Nenhum equipamento encontrado.</p>`
+ $('client').oninput=e=>{c[e.target.name]=e.target.value;changed()}
+ $('bar').hidden=false
+ $('bar').innerHTML='<small id="status" role="status"></small><div><button class="main" onclick="save()">Salvar ensaio</button><button class="gold" onclick="send()">Enviar ensaio ↑</button></div>'
+ renderGeo()
+}
+function changed(){
+ dirty=true;clearTimeout(timer);timer=setTimeout(save,450);$('status').textContent='Salvando…'
+}
+async function leaveJob(){
+ if(busy||copying)return
+ stopLocation();renderGeo()
+ if((dirty||job.time)&&!await save())return
+ home()
+}
+async function enterSheet(i,s){
+ if(busy||copying||rec)return
+ if($('locate').disabled&&!confirm('A localização ainda está sendo obtida. Continuar sem esperar?'))return
+ stopLocation();renderGeo()
+ if((dirty||job.time)&&!await save())return
+ edit(i,s)
+}
+function openSheet(index){let s=job.sheets[index];return enterSheet(s.i,s)}
+function addSheet(i){return enterSheet(i)}
+function coordinates(p){return `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)} · precisão de ${Math.round(p.accuracy)} m · ${stamp(p.time)}`}
+function renderGeo(message=''){
+ const p=job.geo
+ $('position').textContent=[message,p?coordinates(p):'GPS opcional. As coordenadas serão incluídas no relatório se você as capturar.'].filter(Boolean).join(' ')
+ $('clearGeo').hidden=!p
+ $('locate').disabled=false
+ $('locate').textContent=p?'Atualizar localização':'Usar localização atual'
+}
+function stopLocation(){
+ ++locationRun;clearTimeout(locationTimer)
+ window.AndroidApp?.cancelLocation?.()
+ window.webkit?.messageHandlers?.campoGPS?.postMessage(0)
+}
+function clearGeo(){stopLocation();delete job.geo;renderGeo();changed()}
+function locate(){
+ if(!job||rec||busy)return
+ const run=++locationRun
+ $('locate').disabled=true;$('locate').textContent='Buscando sinal…'
+ $('position').textContent='Você pode preencher o endereço enquanto aguarda.'
+ locationTimer=setTimeout(()=>locationResult(run,null,3),60000)
+ if(window.AndroidApp?.locate)return AndroidApp.locate(run)
+ if(window.webkit?.messageHandlers?.campoGPS)return window.webkit.messageHandlers.campoGPS.postMessage(run)
+ if(!navigator.geolocation)return locationResult(run,null,2)
+ navigator.geolocation.getCurrentPosition(p=>locationResult(run,{lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp}),e=>locationResult(run,null,e.code),{enableHighAccuracy:true,maximumAge:0,timeout:55000})
+}
+function locationResult(run,point,code){
+ if(run!==locationRun||rec||!job)return
+ stopLocation()
+ if(!point||![point.lat,point.lng,point.accuracy,point.time].every(Number.isFinite)||Math.abs(point.lat)>90||Math.abs(point.lng)>180||point.accuracy<0){
+  renderGeo((code===1?'Permissão negada.':code===3?'Tempo de busca esgotado.':'Localização indisponível.')+' Use o endereço manual ou tente novamente.')
+  return
+ }
+ job.geo=point;renderGeo();dirty=true;save()
+}
+
+
+function setLogo(el){let f=el.files[0];if(!f)return;if(f.type!='image/png'||f.size>2000000)return alert('Escolha um PNG de até 2 MB.');let r=new FileReader;r.onload=async()=>{await put('logo',r.result);logo=r.result;home()};r.readAsDataURL(f)}
+const checks=['','Limpeza e condição dos contatos|Conexões e aterramento|Fusíveis e fixação|Intertravamento e bloqueio|Articulação e manobra|Alinhamento das facas','Conexões do primário e secundário|Identificação de S1 e S2|Aterramento e fixação|Isoladores e trincas|Limpeza, vedação e oxidação|Relação e classe de placa','Conexões do primário e secundário|Identificação de X1 e X2|Aterramento e fixação|Isoladores e trincas|Limpeza e oxidação|Fusíveis e bases','Sinalização e indicação|Circuito de trip|Comando de disparo|Registro de eventos|Retorno da sinalização|Identificação / revisão dos ajustes','','Invólucro e isoladores|Terminais e conexões|Aterramento|Fixação e base|Contador de descargas|Identificação por fase','Conexões, limpeza e aterramento|Comando local e remoto|Sinalização e contatos auxiliares|Intertravamento e bloqueio|Mecanismo de manobra|Abertura por comando do relé']
+const options={Inspeção:'Verificado|Operacional|Defeito|Não realizado|Não possui|Não aplicável',Resultado:'Conforme|Revisar|Não realizado|Não aplicável',Atuação:'Atuou|Não atuou|Não realizado|Não aplicável',Função:'50F|51F|50N|51N|Outra',Isolamento:'kΩ|MΩ|GΩ|TΩ',Resistência:'µΩ|mΩ|Ω'}
+function group(title,fields,calc=''){
+ return '<section data-calc="'+calc+'">'+(title?'<h3>'+title+'</h3>':'')+'<div class=grid>'+split(fields).map(f=>{
+ let [name,key]=f.split(':'),n=serial++,v=esc(rec.v[n]),opts=options[key]
+ return '<label class="'+(key=='area'||name.length>23||key=='Inspeção'?'wide':'')+'">'+name+(opts?'<select><option value="">Selecionar</option>'+split(opts).map(o=>'<option '+(v==o?'selected':'')+'>'+o+'</option>').join('')+'</select>':key=='area'?'<textarea>'+v+'</textarea>':'<input '+(key=='n'?'inputmode=decimal':key=='date'?'type=date':'')+' value="'+v+'">')+'</label>'
+ }).join('')+'</div><output></output></section>'
+}
+const block=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>', rows=(names,f,c)=>split(names).map(t=>group(t,f,c)).join(''),six='1|2|3|4|5|6'
+function fields(i){
+ let sw=i==1||i==7,s=block('Serviço e instrumentos',group('','Subestação da ficha|Circuito / TAG|Data da ficha:date|OS da ficha|Técnico responsável|'+(i==4?'Disjuntor associado / TAG|Revisão dos ajustes|Instrumento / ID|Procedimento / registro':i==6?'Instrumento / ID|Manual ou procedimento':i==0||i==5?'Instrumentos / ID':'Megôhmetro / ID|Micro-ohmímetro / ID')))
+ if(sw){
+ s+=block('Resistência de isolamento (megôhmetro)',rows(i==1?'R × massa|S × massa|T × massa':'R1 × massa|S1 × massa|T1 × massa','Tensão (kV):n|Leitura:n|Unidade:Isolamento','iso'))
+ s+=block('Resistência de contato (micro-ohmímetro)',rows('R × R′|S × S′|T × T′','Corrente (A):n|Leitura:n|Unidade:Resistência','contact'))
+ }
+ if([0,2,3].includes(i)){
+ s+=block('Resistência de isolamento (megôhmetro)',['Prim. × sec.','Prim. × massa','Sec. × massa'].map((p,j)=>group(p+(i==2?'':' · Guard '+['massa','sec.','prim.'][j])+' · Mín. '+(j<2?100:i==0?10:1)+' MΩ','Tensão (kV):n|R:n|S:n|T:n|Unidade:Isolamento')).join('')+(i==0?group('Índices','Absorção (DAI):n|Polarização (PI):n|Inspeção geral:Inspeção'):''))
+ s+=block('Resistência dos enrolamentos (micro-ohmímetro)',rows(i==0?'H1 × H2|H1 × H3|H2 × H3|X0 × X1|X0 × X2|X0 × X3':i==2?'P1 × P2|2S1 × 2S2':'H1 × H2|X1 × X2','Corrente (A):n|Unidade:Resistência|Leitura:n'+(i==0?'|Tomada':'')))
+ if(i==0)s+=block('Relação de transformação (TTR)',rows('H1 × H3 / X0 × X1|H1 × H2 / X0 × X2|H2 × H3 / X0 × X3','Tomada (tap)|Relação teórica:n|Relação medida:n|Observação','ttr'))
+ }
+ if(sw||i==2||i==3)s+=block('Condições do ensaio',group('','Temperatura (°C):n|Umidade relativa (%):n'+(sw?'|Condição do equipamento|Escala / registro':'')))
+ if(i==6)s+=block('Medições por fase',rows('R · 1|S · 1|T · 1|R · 2|S · 2|T · 2','Ensaio realizado|Condição registrada|Leitura:n|Unidade|Critério do modelo|Resultado:Resultado'))
+ if(i==5)s+=block('Registros livres',rows(six,'Trecho / fase|Ensaio|Leitura:n|Unidade|Observação'))
+ if(i==4){
+ s+=block('Registros do relé','<p>Preencha Sobrecorrente antes de usar 51F ou 51N. Para 50F, 50N e outras funções, informe o tempo previsto manualmente.</p>'+rows(six,'Função:Função|Ajuste / curva|Corrente aplicada (A):n|Tempo previsto (ms):n|Tempo medido (ms):n|Atuação:Atuação|Observação','record'))
+ s+=block('Sobrecorrente · 50/51','<p>Informe o pickup em A e o dial multiplicador (TMS). NI = normal inversa, VI = muito inversa, EI = extremamente inversa e LI = inversa longa. Compare com a curva do fabricante.</p>'+rows('Curva 1 · Fase|Curva 1 · Neutro|Curva 2 · Fase|Curva 2 · Neutro','Pickup (A):n|Tipo|Dial (TMS):n','curve')+group('Verificação de pickup (±10%) · Curva 1','Fase (A):n|Neutro (A):n','pickup'))
+ for(let f of ['fase','neutro'])s+=block('Tempo × corrente de '+f,'<p>C1 e C2 são as referências IEC. Nas linhas Inst., o cálculo mostra a referência inversa, não a atuação instantânea. Selecione tempo manual para outro estágio.</p>'+rows('Fase A|Fase B|Fase C|Inst. A|Inst. B|Inst. C','Corrente (A):n|Tempo teórico (s):n|Tempo medido (s):n',f))
+ }
+ if(checks[i])s+=block('Inspeção e verificação',group('',split(checks[i]).map(t=>t+':Inspeção').join('|')))
+ return s+block('Observações e parecer',group('','Observações, condições e pendências:area|Parecer técnico:Resultado|Referência do procedimento ou laudo|Responsável pela revisão'))
+}
+
+
+// Alerts stay on this device. Never use them to infer a technical verdict.
+function audit(sheet,form,show=false){
+ let pending=0,skipped=0
+ const dismissed=sheet.dismissed||{}
+ for(const [idx,d] of [...form.querySelectorAll('details')].entries()){
+  const title=d.querySelector('summary').textContent
+  if(idx===0||title==='Observações e parecer')continue
+  const sections=[...d.querySelectorAll('section')]
+  const repeatable=title==='Registros do relé'||title==='Registros livres'
+  let missing=[]
+  for(const [j,row] of sections.entries()){
+   const controls=inputs(row),name=row.querySelector('h3')?.textContent||''
+   const empty=controls.every(e=>!e.value.trim())
+   if(empty&&(repeatable||name.startsWith('Curva 2')||title==='Medições por fase'&&j>=3))continue
+   const labels=controls.filter(e=>{
+    const key=e.parentElement.firstChild.textContent
+    return !e.value.trim()&&!['Observação','Escala / registro'].includes(key)
+   }).map(e=>e.parentElement.firstChild.textContent)
+   if(labels.length)missing.push((name?name+' — ':'')+labels.join(', '))
+  }
+  if(repeatable&&!missing.length&&inputs(d).every(e=>!e.value.trim()))missing.push('Nenhum registro preenchido.')
+  const key=String(idx),signature=JSON.stringify(missing)
+  if(show&&dismissed[key]!==signature)delete dismissed[key]
+  const ignored=missing.length>0&&dismissed[key]===signature
+  if(missing.length){if(ignored)skipped++;else pending++}
+  if(!show)continue
+  let panel=d.querySelector('.audit')
+  if(!panel){panel=document.createElement('div');panel.className='audit';d.querySelector('summary').after(panel)}
+  panel.hidden=!missing.length
+  d.classList.toggle('incomplete',!!missing.length&&!ignored)
+  if(!missing.length)continue
+  panel.classList.toggle('ignored',ignored)
+  panel.innerHTML=ignored?'<small>Aviso dispensado neste teste.</small>':
+   '<strong>Falta preencher</strong><ul>'+missing.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul>'
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.textContent=ignored?'Reativar aviso':'Deixado em branco de propósito'
+  btn.onclick=async()=>{
+   if(rec!==sheet||busy||copying)return
+   if(ignored)delete dismissed[key]
+   else dismissed[key]=signature
+   sheet.dismissed=dismissed
+   audit(sheet,form,true)
+   await save()
+  }
+  panel.append(btn)
+ }
+ if(show){
+  sheet.auditCount=pending
+  const box=$('auditStatus')
+  box.hidden=!pending&&!skipped
+  box.innerHTML=(pending?`<strong>${numberAlerts(pending)}</strong><button class="link" onclick="firstMissing()">Ver pendência ↓</button>`:'')+(skipped?`<small>${skipped} aviso(s) dispensado(s) <button class="link" onclick="restoreAlerts()">Reativar todos</button></small>`:'')
+ }
+ return pending
+}
+function numberAlerts(n){return n===1?'1 teste incompleto':n+' testes incompletos'}
+function firstMissing(){
+ const item=$('form').querySelector('.incomplete')
+ if(item){item.open=true;item.scrollIntoView({block:'start'})}
+}
+function restoreAlerts(){
+ if(!rec||busy||copying)return
+ rec.dismissed={};audit(rec,$('form'),true);save()
+}
+function missingCount(sheet){
+ if(Number.isInteger(sheet.auditCount))return sheet.auditCount
+ const previous=rec,count=serial
+ try{
+  rec=sheet;serial=0
+  const form=document.createElement('div')
+  form.innerHTML=fields(sheet.i)
+  if(sheet.i===4)setupRelay(form,sheet)
+  calc(form)
+  return audit(sheet,form)
+ }finally{rec=previous;serial=count}
+}
+function warningBadge(sheets){
+ const n=sheets.reduce((t,s)=>t+missingCount(s),0)
+ return n?'<small class="alertBadge">'+numberAlerts(n)+'</small>':''
+}
+
+
+function edit(i,r){
+ dirty=false;serial=0
+ const c=job.client
+ rec=r||{id:Date.now(),i,v:{0:c.unit||c.company||'',2:c.date||today(),3:c.order||''},files:[]}
+ $('nav').innerHTML='<button onclick="back()">‹ Ensaio</button>'+brand()
+ $('title').textContent=types[i];$('sub').textContent=descriptions[i]
+ $('page').innerHTML='<article><h3>Foto da placa do equipamento</h3><p>Fotografe os dados de identificação. Você pode incluir outras fotos nesta ficha.</p><div class=row><label class="btn main">Tirar foto<input hidden type=file accept="image/*" capture=environment onchange="attach(this)"></label><label class=btn>Galeria<input hidden multiple type=file accept="image/*" onchange="attach(this)"></label></div><div id=files></div></article><article id="auditStatus" aria-live="polite" hidden></article><div id=form>'+fields(i)+'</div><div class=row><label class=btn>Anexar PDF ou Word<input hidden type=file multiple accept=".pdf,.doc,.docx" onchange="attach(this)"></label><button onclick="preview()">Imprimir / PDF</button></div><p>Referências da ficha original. Confirme os critérios aplicáveis antes de emitir o parecer.</p>'
+ $('bar').hidden=false;$('bar').innerHTML='<small id=status></small><div><button class=main onclick="save()">Salvar ficha</button><button class=gold onclick="send()">Enviar ensaio ↑</button></div>'
+ if(i===4)setupRelay($('form'),rec)
+ $('form').oninput=()=>{calc();audit(rec,$('form'),true);changed()}
+ showFiles();calc();audit(rec,$('form'),true);scrollTo(0,0)
+}
+const inputs=s=>[...s.querySelectorAll('input,select:not(.ref),textarea')],fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:6})
+
+// IEC inverse-time reference, ABB REF601, section 4.7.2. Not a model of the high-set stage.
+const curves={'NI (IEC)':[0.14,0.02],'VI (IEC)':[13.5,1],'3-EI (IEC)':[80,2],'LI (IEC)':[120,1]}
+function curveName(value){
+ const match=value.trim().toUpperCase().match(/^(?:[1-4]\s*-\s*)?(NI|VI|EI|LI)(?:\s*\(IEC\))?$/)
+ return match?(match[1]==='EI'?'3-EI':match[1])+' (IEC)':value
+}
+function decimal(value){
+ const s=value.trim()
+ return /^\+?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s)?Number(s.replace(',','.')):NaN
+}
+function inverseIEC(pickup,type,dial,current){
+ const pair=curves[curveName(type)]
+ if(!Array.isArray(pair)||![pickup,dial,current].every(Number.isFinite)||pickup<=0||dial<=0||current<=pickup)return NaN
+ const t=dial*pair[0]/Math.expm1(pair[1]*Math.log(current/pickup))
+ return Number.isFinite(t)&&t>0?t:NaN
+}
+function fixed(n,d=3){
+ if(!Number.isFinite(n))return '—'
+ return (Math.abs(n)>0&&Math.abs(n)<0.5*10**(-d)?n.toExponential(4):n.toFixed(d)).replace('.',',')
+}
+function delta(expected,measured,unit){
+ if(!measured.trim())return ''
+ const m=decimal(measured)
+ if(!Number.isFinite(m)||!Number.isFinite(expected)||expected<=0)return 'Rever tempos'
+ return 'Erro: '+fixed(m-expected,6)+' '+unit+' · '+fixed(100*(m/expected-1),2)+'%'
+}
+function setupRelay(root,sheet){
+ const configs=root.querySelectorAll('section[data-calc="curve"]')
+ if(!configs.length)return
+ for(const row of configs){
+  const old=inputs(row)[1],select=document.createElement('select')
+  const value=curveName(old.value)
+  select.add(new Option('Escolha a curva',''))
+  for(const key of Object.keys(curves))select.add(new Option(key,key))
+  if(value&&!(Object.hasOwn(curves,value)))select.add(new Option(value,value))
+  select.value=value;old.replaceWith(select)
+ }
+ const rows=root.querySelectorAll('[data-calc="record"],[data-calc="fase"],[data-calc="neutro"]')
+ rows.forEach((row,i)=>{
+  const top=row.dataset.calc==='record'
+  const expected=inputs(row)[top?3:1]
+  const el=document.createElement('label')
+  el.className='wide'
+  el.innerHTML='Referência do tempo<select class="ref"><option value="1">Curva 1</option><option value="2">Curva 2</option><option value="manual">Tempo manual</option></select>'
+  const ref=el.querySelector('select')
+  ref.value=sheet.refs?.[i]||(expected.value?'manual':'1')
+  row.querySelector('.grid').insertBefore(el,expected.parentElement)
+  ref.onchange=()=>{expected.value='';calc(root);audit(sheet,root,true);changed()}
+ })
+}
+function relayCalc(root){
+ const configs=[...root.querySelectorAll('[data-calc="curve"]')].map(row=>inputs(row).map(e=>e.value))
+ if(!configs.length)return
+ const pickup=root.querySelector('[data-calc="pickup"]')
+ pickup.lastChild.textContent=inputs(pickup).map((el,i)=>{
+  if(!el.value.trim())return ''
+  let base=decimal(configs[i][0]),v=decimal(el.value),pct=(v/base-1)*100
+  return (i?'Neutro':'Fase')+': '+(base>0&&Number.isFinite(pct)?fixed(pct,2)+'% · '+(Math.abs(pct)<=10+1e-10?'dentro de ±10%':'fora de ±10%'):'rever pickup')
+ }).filter(Boolean).join(' / ')
+ for(const row of root.querySelectorAll('[data-calc="record"],[data-calc="fase"],[data-calc="neutro"]')){
+  const top=row.dataset.calc==='record',v=inputs(row),fn=v[0].value
+  const ref=row.querySelector('.ref'),out=row.lastChild
+  const current=v[top?2:0],expected=v[top?3:1],measured=v[top?4:2]
+  const canAuto=!top||fn==='51F'||fn==='51N'
+  ref.parentNode.hidden=!canAuto
+  let mode=canAuto?ref.value:'manual'
+  if(row.dataset.mode&&row.dataset.mode!==mode)expected.value=''
+  row.dataset.mode=mode
+  expected.readOnly=mode!=='manual'
+  out.textContent=''
+  const unit=top?'ms':'s'
+  if(!expected.readOnly){
+   out.textContent=delta(decimal(expected.value),measured.value,unit)
+   continue
+  }
+  expected.value=''
+  if(!current.value.trim()&&!measured.value.trim())continue
+  const neutral=top?fn==='51N':row.dataset.calc==='neutro'
+  const [p,type,k]=configs[(mode==='2'?2:0)+(neutral?1:0)]
+  const I=decimal(current.value),P=decimal(p),K=decimal(k)
+  const t=inverseIEC(P,type,K,I)*(top?1000:1)
+  if(!Number.isFinite(t)){
+   out.textContent=!(P>0&&K>0&&Array.isArray(curves[curveName(type)]))?'Confira pickup, tipo e dial da curva '+mode:
+    !Number.isFinite(I)?'Informe a corrente aplicada':I<=P?'Sem tempo inverso para I ≤ pickup':'Rever dados da curva'
+   continue
+  }
+  expected.value=fixed(t)
+  out.textContent=delta(t,measured.value,unit)
+ }
+}
+function relayRef(row){
+ const mode=row.dataset.mode
+ return !mode?'':mode==='manual'?'manual':'C'+mode
+}
+
+
+function calc(root=document){
+ relayCalc(root)
+ for(let s of root.querySelectorAll('section')){
+ let c=s.dataset.calc;if(!['iso','contact','ttr'].includes(c))continue
+ let [a,b,u]=inputs(s).map(e=>e.value.trim()),x=b?Number(b.replace(',','.')):NaN,y=u?Number(u.replace(',','.')):NaN,t=''
+ if(c=='ttr'||c=='error'){
+ if(b&&u)t=x>0&&isFinite(x)&&isFinite(y)&&y>=(c=='ttr'?Number.MIN_VALUE:0)?(c=='ttr'?'Desvio: ':'Erro: '+fmt(y-x)+' s · ')+fmt((y/x-1)*100)+'%':'Rever valores'
+ }else{
+ let iso=c=='iso',limit=iso?100:rec.i==1?300:120,k={'kΩ':.001,'MΩ':1,'GΩ':1000,'TΩ':1e6,'µΩ':1,'mΩ':1000,'Ω':1e6}[u]
+ t=(iso?'Mín. 100 MΩ':'Máx. '+limit+' µΩ')+(b?' · '+(!isFinite(x)||x<0?'Rever leitura':!k?'Escolha a unidade':iso?x*k>=limit?'Atende':'Abaixo':x*k<=limit?'Atende':'Acima'):'')
+ }
+ s.querySelector('output').textContent=t
+ }
+}
+function showFiles(){
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ $('files').innerHTML=rec.files.map((f,j)=>{let u=URL.createObjectURL(f);urls.push(u);return '<div class=file>'+(f.type.startsWith('image/')?'<img class=photo src="'+u+'">':'')+'<div class=row><small>'+esc(f.name)+'</small><button onclick="removeFile('+j+')">Remover</button></div></div>'}).join('')
+}
+async function attach(el){
+ copying=true;let target=rec
+ $('page').inert=true;$('bar').inert=true
+ try{
+ for(let f of el.files){
+ if(!/\.(jpe?g|png|webp|heic|heif|avif|pdf|docx?)$/i.test(f.name)){alert('Formato não aceito: '+f.name);continue}
+ $('status').textContent='Copiando anexo…'
+ const copy=new File([await f.arrayBuffer()],f.name,{type:f.type})
+ if(!copy.size)throw Error()
+ target.files.push(copy);dirty=true
+ }
+ }catch{alert('Não foi possível copiar um anexo. Selecione novamente.')}
+ finally{el.value='';showFiles();await save();$('page').inert=false;$('bar').inert=false;copying=false}
+}
+function removeFile(j){if(confirm('Remover este anexo da ficha?')){dirty=true;rec.files.splice(j,1);showFiles();save()}}
+
+function revision(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+}
+async function save(){
+ clearTimeout(timer)
+ if(!job||busy)return false
+ const current=job
+ if(rec){
+  if(rec.i===4)rec.refs=[...$('form').querySelectorAll('.ref')].map(e=>e.value)
+  rec.v=inputs($('form')).map(e=>e.value)
+  rec.names=rec.files.map(f=>f.name)
+  rec.text=report()
+  if(!job.sheets.includes(rec)){job.sheets.push(rec);dirty=true}
+ }
+ if(dirty||!job.rev){job.sent=false;job.rev=revision();job.time=Date.now()}
+ dirty=false
+ try{
+  await put(current.id,current)
+  if(job===current&&!dirty)$('status').textContent='Salvo no dispositivo'
+  return true
+ }catch{
+  if(job===current){dirty=true;$('status').textContent='Falha ao salvar. Verifique o espaço disponível.'}
+  return false
+ }
+}
+async function back(){
+ if(busy||copying||!rec)return
+ if((dirty||job.sheets.includes(rec))&&!await save())return
+ clearTimeout(timer);jobScreen()
+}
+function jobHeader(j){
+ const lines=['ENSAIO DE SUBESTAÇÃO','Registro '+j.id]
+ for(const [k,label] of Object.entries(companyFields))if(j.client[k])lines.push(label+': '+j.client[k])
+ if(j.geo)lines.push('GPS (latitude, longitude): '+coordinates(j.geo))
+ return lines
+}
+
+// Reuse the form definitions and calculations, including saved sheets from v0.2.
+function pdfData(j){
+ const prior=rec,priorSerial=serial
+ let seq=0
+ try{
+  const equipment=j.sheets.map(s=>{
+   rec=s;serial=0
+   const form=document.createElement('div')
+   form.innerHTML=fields(s.i);if(s.i===4)setupRelay(form,s);calc(form)
+   const sections=[...form.querySelectorAll('details')].map(d=>({
+    title:d.querySelector('summary').textContent,
+    rows:[...d.querySelectorAll('section')].map(row=>({
+     name:row.querySelector('h3')?.textContent||'',ref:relayRef(row),
+     values:inputs(row).map(e=>[e.parentNode.firstChild.textContent,e.value]),
+     result:row.querySelector('output').textContent
+    }))
+   }))
+   const attachments=s.files.map((f,k)=>{
+    const name=f.name||s.names[k]
+    return {file:'Anexo-'+(++seq)+'.'+name.split('.').pop().toLowerCase(),name}
+   })
+   return {type:types[s.i],id:String(s.id),sections,attachments}
+  })
+  return {version:1,logo:logo||'',record:String(j.id),client:j.client,location:j.geo?coordinates(j.geo):'',equipment}
+ }finally{rec=prior;serial=priorSerial}
+}
+
+
+function packet(j){
+ const lines=jobHeader(j),files=[],names=[]
+ j.sheets.forEach((s,index)=>{
+  const text=s.text||types[s.i],marker=text.lastIndexOf('\r\n\r\nANEXOS')
+  lines.push('','EQUIPAMENTO '+(index+1)+' / '+j.sheets.length,marker<0?text:text.slice(0,marker))
+  if(s.files.length)lines.push('ANEXOS')
+  s.files.forEach((f,k)=>{
+   const name=f.name||s.names[k]
+   files.push(f);names.push(name)
+   lines.push('Anexo-'+files.length+'.'+name.split('.').pop().toLowerCase()+' · '+name)
+  })
+ })
+ return {text:lines.join('\r\n'),files,names}
+}
+
+
+function report(){
+ let lines=[types[rec.i].toUpperCase(),'Ficha '+rec.id]
+ for(let d of document.querySelectorAll('details')){
+ let body=[]
+ for(let s of d.querySelectorAll('section')){
+ let values=inputs(s).filter(e=>e.value).map(e=>e.parentNode.firstChild.textContent+': '+e.value)
+ if(values.length){if(s.querySelector('h3'))body.push(s.querySelector('h3').textContent);if(relayRef(s))body.push('Referência: '+relayRef(s));body.push(...values);if(s.lastChild.textContent)body.push(s.lastChild.textContent)}
+ }
+ if(body.length)lines.push('',d.firstChild.textContent.toUpperCase(),...body)
+ }
+ return lines.concat('','ANEXOS',...rec.files.map((f,i)=>(i+1)+' · '+f.name)).join('\r\n')
+}
+function preview(){$('paper').textContent=jobHeader(job).join('\n')+'\n\n'+report();if(logo)$('paper').insertAdjacentHTML('afterbegin','<img style="height:60px" src="'+logo+'">');document.querySelectorAll('.photo').forEach(p=>$('paper').append(p.cloneNode()));if(window.AndroidApp)AndroidApp.printPage();else print()}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty&&job)save()})
+window.addEventListener('pagehide',()=>{if(job&&dirty)save()})
+function deviceBack(){if(busy)return;if(scan){stopScan();return}if($('webDialog').open)$('webDialog').close();else if($('pair').open)$('pair').close();else if(rec)back();else if(job)leaveJob();else if(trash)home();else if(window.AndroidApp)AndroidApp.minimize()}
+let single=false
+async function send(){
+ if(!rec&&$('locate').disabled){$('status').textContent='Aguarde a localização antes de enviar.';return}
+ if(await save())connectPC(true)
+}
+function connectPC(one=false){
+ $('scanQR').hidden=onReceiver
+ $('photoQR').hidden=true
+ $('privacy').textContent=(installedSite?'HTTPS local.':'HTTP sem criptografia. Use uma rede privada.')+' O envio inclui empresa, logo, localização registrada, fichas e anexos.'
+ $('iphoneOptions').hidden=!installedSite
+ $('plainOptions').hidden=installedSite
+ $('backup').hidden=!installedSite
+ if(installedSite)$('dest').placeholder='https://192.168.…:8788/…'
+ single=one
+ $('dest').value=location.port=='8787'?location.href:sessionStorage.getItem('pc')||''
+ $('progress').textContent=''
+ $('start').textContent=one?'Enviar este ensaio':'Enviar todos os pendentes'
+ $('pair').showModal()
+ $('pair').scrollTop=0
+}
+function endpoint(raw){
+ if(installedSite){
+  const secure=raw.trim().match(/^https:\/\/(\d{1,3}(?:\.\d{1,3}){3}):8788\/([a-f0-9]{24})$/i)
+  if(!secure)throw Error('Leia o QR de envio em iPhone Wi-Fi no PC ou informe o link HTTPS.')
+  return 'https://'+privateIP(secure[1])+':8788/'+secure[2].toUpperCase()
+ }
+ const m=raw.trim().match(/^(?:http:\/\/)?(\d{1,3}(?:\.\d{1,3}){3})(?::8787)?[\/ ]([a-f0-9]{24})$/i)
+ if(!m)throw Error('Leia o QR principal ou informe o link completo do PC.')
+ return 'http://'+privateIP(m[1])+':8787/'+m[2].toUpperCase()
+}
+function privateIP(address){
+ const ip=address.split('.').map(Number)
+ if(ip.some(n=>n>255)||!(ip[0]==10||ip[0]==192&&ip[1]==168||ip[0]==172&&ip[1]>=16&&ip[1]<=31||!installedSite&&ip.join('.')=='127.0.0.1'))throw Error('Use o endereço de rede privada do PC.')
+ return ip.join('.')
+}
+function transferBody(r){
+ if(!r.rev||r.deletedAt)throw Error('Abra o ensaio e salve novamente.')
+ const data=packet(r)
+ const parts=[new Blob([data.text]),...data.files,new Blob([JSON.stringify(pdfData(r))])]
+ const header=r.rev+' '+parts.map((f,j)=>f.size+' '+(j===parts.length-1?'json':j?(f.name||data.names[j-1]).split('.').pop().toLowerCase():'txt')).join(',')+'\n'
+ const body=new Blob([header,...parts],{type:'text/plain'})
+ if(body.size>536870912||header.length>8192)throw Error('O ensaio excede 512 MB ou o limite de anexos.')
+ return body
+}
+async function transmit(body,url,revisionId){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),600000)
+ try{
+ let res=await fetch(url,{method:'POST',body,redirect:'error',signal:controller.signal,credentials:'omit'})
+ if(!res.ok||await res.text()!=='OK '+revisionId)throw Error('Confirme o link do receptor atualizado.')
+ }finally{clearTimeout(timeout)}
+}
+async function upload(r,url){
+ await transmit(transferBody(r),url,r.rev)
+ r.sent=true
+ try{await put(r.id,r)}catch(e){r.sent=false;throw e}
+}
+async function syncPC(){
+ if(busy||scan)return
+ busy=true;$('photoQR').hidden=true;$('scanQR').disabled=$('backup').disabled=$('dest').disabled=$('start').disabled=$('closePC').disabled=true
+ let done=0,total=0
+ try{
+ let url=endpoint($('dest').value);sessionStorage.setItem('pc',url)
+ const queue=single?[job]:(await get()).filter(r=>active(r)&&!r.sent).map(asJob)
+ total=queue.length
+ for(let r of queue){
+ $('progress').textContent='Enviando '+(done+1)+' de '+total+' · '+jobTitle(r)
+ await upload(r,url);done++
+ }
+ $('progress').textContent=done?(done===1?'1 ensaio recebido.':done+' ensaios recebidos.')+' No PC, clique em Gerar PDF. Cópias mantidas.':'Nenhum ensaio pendente.'
+ }catch(e){$('progress').textContent=done+' de '+total+' recebidos. '+(e instanceof TypeError||e.name=='AbortError'?(installedSite?'Confira o Wi-Fi, a permissão de rede local, o certificado e o QR de envio atual. Tente novamente.':'Confira Wi-Fi, receptor e link. Tente novamente.'):e.message)}
+ finally{busy=false;$('scanQR').disabled=$('backup').disabled=$('dest').disabled=$('start').disabled=$('closePC').disabled=false;if(!job)home();else if(job.sent)$('status').textContent='Ensaio recebido pelo PC'}
+}
+
+const installedSite=location.protocol==='https:'&&!!document.querySelector('link[rel=manifest]')
+const onReceiver=location.protocol==='http:'&&location.port==='8787'
+// A leitura é local. Nunca navegue até o QR nem envie o ensaio ao reconhecer o código.
+let scan=null
+if(!onReceiver){
+ const decoder=document.createElement('script')
+ decoder.src='./jsQR-1.4.0.js'
+ document.head.append(decoder)
+}
+function stopScan(message=''){
+ const current=scan
+ scan=null
+ if(current){
+  clearTimeout(current.timer)
+  current.stream?.getTracks().forEach(track=>track.stop())
+  $('previewQR').srcObject=null
+  $('reader').hidden=true
+  $('pairForm').hidden=false
+  if(!busy)$('start').disabled=false
+  if($('pair').open)$('scanQR').focus({preventScroll:true})
+ }
+ if(message)$('progress').textContent=message
+}
+function scanError(){
+ return installedSite?'Use o QR de envio em iPhone Wi-Fi, após configurar o certificado.':'Use o QR principal do PC, com a instalação do APK desmarcada.'
+}
+function readQR(raw){
+ // Só aceite o formato gerado pelo receptor. O campo manual aceita também endereços reduzidos.
+ const url=endpoint(raw)
+ if(raw!==url||url.startsWith('http://127.'))throw Error(scanError())
+ $('dest').value=url
+ $('start').disabled=false
+ stopScan('QR reconhecido. Confira o PC '+new URL(url).hostname+' antes de enviar.')
+ $('photoQR').hidden=true
+ $('start').focus({preventScroll:true})
+}
+function frameQR(source,width,height,canvas,photo=false){
+ const side=Math.min(width,height)
+ const size=Math.min(side,photo?1100:640)
+ if(canvas.width!==size||canvas.height!==size)canvas.width=canvas.height=size
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ ctx.drawImage(source,(width-side)/2,(height-side)/2,side,side,0,0,size,size)
+ const pixels=ctx.getImageData(0,0,size,size)
+ return window.jsQR(pixels.data,size,size,{inversionAttempts:'dontInvert'})
+}
+function nextFrame(current){
+ if(scan!==current)return
+ const video=$('previewQR')
+ if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
+  let match
+  try{match=frameQR(video,video.videoWidth,video.videoHeight,current.canvas)}
+  catch{cameraFailed();return}
+  if(match){
+   try{readQR(match.data);return}
+   catch{$('cameraHint').textContent=scanError()}
+  }
+ }
+ current.timer=setTimeout(()=>nextFrame(current),180)
+}
+function cameraFailed(denied=false){
+ stopScan(denied?'A câmera está bloqueada. Permita o acesso nos ajustes do aplicativo ou navegador e tente novamente.':'Não foi possível abrir a câmera. Feche outros apps que a estejam usando ou tente uma foto do QR.')
+ $('photoQR').hidden=false
+}
+async function startScan(){
+ if(scan||busy||!$('pair').open||onReceiver)return
+ if(!window.jsQR){$('progress').textContent='Leitor indisponível. Atualize o app com internet ou insira o link.';return}
+ const current=scan={canvas:document.createElement('canvas')}
+ $('progress').textContent=''
+ $('photoQR').hidden=true
+ $('pairForm').hidden=true
+ $('reader').hidden=false
+ $('pair').scrollTop=0
+ $('stopQR').focus({preventScroll:true})
+ $('cameraHint').textContent='Aguardando a câmera…'
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})
+  if(scan!==current){stream.getTracks().forEach(t=>t.stop());return}
+  current.stream=stream
+  const video=$('previewQR')
+  stream.getVideoTracks()[0].onended=()=>{if(scan===current)cameraFailed()}
+  video.muted=true
+  video.srcObject=stream
+  await video.play()
+  if(scan!==current)return
+  $('cameraHint').textContent=installedSite?'Centralize o QR de envio da janela iPhone Wi-Fi.':'Centralize o QR principal do receptor Windows.'
+  nextFrame(current)
+ }catch(e){if(scan===current)cameraFailed(e.name==='NotAllowedError')}
+}
+async function scanPhoto(input){
+ const file=input.files[0]
+ input.value=''
+ if(!file||busy||scan||!$('pair').open)return
+ const image=new Image(),url=URL.createObjectURL(file)
+ const current=scan={}
+ $('progress').textContent='Lendo o código…'
+ $('start').disabled=true
+ try{
+  image.src=url
+  await image.decode()
+  if(scan!==current)return
+  const result=frameQR(image,image.naturalWidth,image.naturalHeight,document.createElement('canvas'),true)
+  if(!result)throw Error()
+  readQR(result.data)
+ }catch{if(scan===current)stopScan('Não foi possível ler esse QR. '+scanError())}
+ finally{
+  URL.revokeObjectURL(url)
+  if(!busy&&!scan)$('start').disabled=false
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&scan)stopScan('Leitura interrompida. Toque em Ler QR do PC para reabrir.')})
+window.addEventListener('pagehide',()=>stopScan())
+
+let downloadURLs=[],webTransfer=[]
+if(installedSite){
+ const offline=$('offline')
+ offline.hidden=false
+ const setOffline=text=>offline.textContent=text
+ if('serviceWorker' in navigator){
+  setOffline('Preparando o uso offline…')
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready)
+   .then(async()=>{
+    const cached=await caches.match(new URL('./index.html',location.href).href)
+    if(!cached)throw Error()
+    setOffline('✓ Pronto para uso offline')
+   }).catch(()=>setOffline('Modo offline indisponível. Reabra com internet.'))
+ }else setOffline('Use o Safari para instalar este aplicativo.')
+}
+function welcome(){
+ if(onReceiver)return `<article><h3>Receber do iPhone</h3><p>Selecione arquivos .campo salvos pelo app. Eles serão enviados a este PC pela rede local sem criptografia. Use uma rede privada.</p><label class="btn main">Enviar arquivo ao PC<input hidden multiple type="file" onchange="importPackages(this)"></label><output id="receivedInfo" role="status"></output></article>`
+ if(!installedSite||navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches)return ''
+ return `<article><h3>Instalar no iPhone</h3><p>No Safari, toque em Compartilhar → Adicionar à Tela de Início. Ative “Abrir como App da Web”, se aparecer. Antes de preencher, abra pelo ícone com internet e aguarde a confirmação do modo offline.</p></article>`
+}
+function releaseDownloads(){
+ downloadURLs.forEach(url=>URL.revokeObjectURL(url))
+ downloadURLs=[];webTransfer=[]
+}
+async function webExport(one){
+ const list=one?[job]:(await get()).filter(r=>active(r)&&!r.sent).map(asJob)
+ releaseDownloads()
+ webTransfer=list
+ $('webRows').innerHTML=list.map((r,i)=>`<article><b>${esc(jobTitle(r))}</b><p>${r.sheets.length} ficha(s) · ${fileCount(r)} anexo(s)</p>
+ <button class="main" onclick="exportOne(${i})">Salvar arquivo .campo</button><p id="download${i}"></p>
+ <button class="link" onclick="confirmReceived(${i},this)">Já conferi no PC</button></article>`).join('')
+ $('webDialog').showModal()
+}
+async function exportOne(i){
+ const info=$('download'+i)
+ try{
+  const r=webTransfer[i],name='Ensaio-'+r.id+'-'+r.rev.slice(0,6)+'.campo'
+  const file=new File([transferBody(r)],name,{type:'application/octet-stream'})
+  const url=URL.createObjectURL(file);downloadURLs.push(url)
+  info.innerHTML=`<a style="color:inherit;text-decoration:underline" download="${name}" href="${url}">Baixar diretamente</a> · ${name}`
+  if(navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  info.querySelector('a').click()
+ }catch(e){info.textContent='Não foi possível exportar. '+e.message}
+}
+async function confirmReceived(i,btn){
+ const r=webTransfer[i]
+ if(!confirm('Você confirmou no Windows o recebimento deste ensaio? Ele sairá da fila de pendentes.'))return
+ try{
+  if((await get(r.id))?.rev!==r.rev)throw Error()
+  await put(r.id,{...r,sent:true})
+  r.sent=true;btn.textContent='Conferido no PC';btn.disabled=true
+ }catch{alert('Não foi possível atualizar o estado. Abra o ensaio novamente.')}
+}
+async function importPackages(el){
+ if(busy||!onReceiver)return
+ const target=$('receivedInfo')
+ let done=0
+ busy=true
+ $('page').inert=true
+ try{
+  for(const file of el.files){
+   target.textContent='Conferindo '+file.name
+   const text=await file.slice(0,8192).text(),end=text.indexOf('\n')
+   const row=text.slice(0,end)
+   if(end<0||!/^[0-9a-f]{32} \d+ txt(,\d+ (jpg|jpeg|png|webp|avif|heic|heif|pdf|doc|docx))*,\d+ json$/.test(row))throw Error('Escolha o arquivo .campo do aplicativo.')
+   const total=row.slice(33).split(',').reduce((sum,part)=>sum+parseInt(part,10),end+1)
+   if(total!==file.size||file.size>536870912)throw Error('Arquivo incompleto ou maior que 512 MB.')
+   target.textContent='Enviando '+file.name
+   await transmit(new Blob([file],{type:'text/plain'}),endpoint(location.href),row.slice(0,32))
+   done++
+  }
+  target.textContent=done+' ensaio(s) recebido(s). Confira no PC e marque “Já conferi no PC” no app.'
+ }catch(e){target.textContent=done+' enviado(s). '+e.message+' Se a sessão mudou, leia o QR novamente.'}
+ finally{el.value='';busy=false;$('page').inert=false}
+}
+
+
+</script>
+<dialog id="webDialog" style="border:0;border-radius:16px;max-width:460px;width:94%;max-height:85vh" onclose="releaseDownloads();if(!job)home();else if(job.sent)$('status').textContent='Conferido no PC'">
+<div class="sectionHead"><h3>Transferir para Windows</h3><button onclick="$('webDialog').close()">Fechar</button></div>
+<p>1. Salve o arquivo em Arquivos → No Meu iPhone. Ele contém dados e fotos sem criptografia.</p>
+<p>2. Na mesma rede privada, abra o QR normal do Campo v0.3.1 ou superior no Safari. Toque em “Enviar arquivo ao PC” e selecione o arquivo salvo.</p>
+<p>3. Confira os dados no Windows. Volte aqui para confirmar o recebimento.</p>
+<div id="webRows"></div></dialog>
+<dialog id="pair" aria-labelledby="pairTitle" oncancel="if(busy||scan)event.preventDefault();if(scan)stopScan()" onclose="stopScan()">
+<div id="pairForm">
+ <div class="sectionHead"><h2 id="pairTitle">Enviar pelo Wi-Fi</h2><button id="closePC" onclick="$('pair').close()">Fechar</button></div>
+ <div id="iphoneOptions" hidden>
+  <p>Na mesma rede Wi-Fi, abra <b>iPhone Wi-Fi → QR de envio</b> no receptor Windows v0.4.0 ou superior.</p>
+  <details><summary>Primeiro acesso ou novo IP</summary>
+   <p>No PC, escolha <b>Configurar certificado</b>. Abra esse QR no Safari pela câmera do iPhone. Confira a impressão SHA-256 do certificado com a do PC antes de instalar em Ajustes → Perfil Baixado. Se não puder conferir ou se for diferente, cancele.</p>
+   <p>Em Ajustes → Geral → Sobre → Certificados Confiáveis, ative apenas o certificado conferido. A confiança vale no aparelho inteiro. Volte ao PC e escolha <b>QR de envio</b>.</p>
+  </details>
+ </div>
+ <div id="plainOptions"><p>Na mesma rede Wi-Fi, abra o receptor no Windows e use o <b>QR principal</b>. Deixe a opção de instalar o APK desmarcada.</p></div>
+ <button id="scanQR" onclick="startScan()">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7zM13 14h2v3h3m0-4v1"/></svg>
+  Ler QR do PC
+ </button>
+ <label id="photoQR" class="btn" hidden>Fotografar QR do PC<input type="file" accept="image/*" capture="environment" hidden onchange="scanPhoto(this)"></label>
+ <label for="dest">Link do receptor</label>
+ <input id="dest" type="url" placeholder="http://192.168.…:8787/…" autocapitalize="off" autocomplete="off" spellcheck="false" oninput="$('progress').textContent=''">
+ <output id="progress" aria-live="polite"></output>
+ <p id="privacy"></p>
+ <button class="main" id="start" onclick="syncPC()">Enviar</button>
+ <button id="backup" hidden onclick="$('pair').close();webExport(single)">Alternativa · arquivo .campo</button>
+</div>
+<div id="reader" hidden>
+ <h3>Ler QR do PC</h3>
+ <div class="viewfinder"><video id="previewQR" autoplay playsinline muted aria-label="Câmera para leitura do QR"></video></div>
+ <p id="cameraHint" role="status"></p>
+ <button id="stopQR" onclick="stopScan()">Cancelar leitura</button>
+</div>
+</dialog></html>
