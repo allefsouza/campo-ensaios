@@ -1,4 +1,4 @@
-const cacheName='campo-ensaios-app-0.6.2'
+const cacheName='campo-ensaios-app-0.6.3'
 const assets=['./index.html','./jsQR-1.4.0.js','./app.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
@@ -16,4 +16,8 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return
  const item=e.request.mode==='navigate'?'./index.html':assets.find(k=>new URL(k,self.registration.scope).href===url.href)
  if(item)e.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(item))||fetch(e.request)))
+})
+
+self.addEventListener('message',event=>{
+ if(event.data==='campo-version')event.ports[0]?.postMessage(cacheName)
 })
