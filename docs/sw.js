@@ -1,4 +1,4 @@
-const cacheName='campo-ensaios-app-0.7.0'
+const cacheName='campo-ensaios-app-0.7.1'
 const assets=['./index.html','./jsQR-1.4.0.js','./app.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png',
  './eq-transformador.png','./eq-seccionadora.png','./eq-tc.png','./eq-tp.png','./eq-rele.png','./eq-condutores.png','./eq-para-raios.png','./eq-disjuntor.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
